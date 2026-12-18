@@ -1,0 +1,20 @@
+# action
+name               = "curl_endpoint"
+timeout            = "30s"
+enable_kube_config = false
+labels             = { service = "crm", type = "health-check" }
+
+[[triggers]]
+type = "manual"
+
+[[steps]]
+name            = "healthz"
+inline_contents = """
+#!/usr/bin/env sh
+set -e
+curl --fail --silent --show-error --retry 5 --retry-delay 5 --retry-all-errors ${SERVICE_URL}/healthz
+echo ""
+"""
+
+[steps.env_vars]
+SERVICE_URL = "{{ .nuon.components.alb.outputs.url }}"

@@ -1,0 +1,13 @@
+# policies
+
+[[policy]]
+type       = "terraform_module"
+engine     = "opa"
+components = ["alb"]
+contents   = "./policies/warn-alb-public-access.rego"
+
+[[policy]]
+type       = "terraform_module"
+engine     = "opa"
+components = ["crm"]
+contents   = "./policies/warn-multiple-writers.rego"

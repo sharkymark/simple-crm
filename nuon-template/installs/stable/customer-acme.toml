@@ -1,0 +1,15 @@
+# install
+name            = "customer-acme"
+app_branch      = "main"
+approval_option = "prompt"
+
+[labels]
+channel = "stable"
+env     = "prod"
+release = "{{ .nuon.install.inputs.crm_image_tag }}"
+
+[aws_account]
+region = "us-east-1"
+
+[[inputs]]
+crm_image_tag = "v0.1.0"

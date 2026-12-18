@@ -1,0 +1,25 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": [
+        "Route53:*",
+        "acm:*",
+        "cloudwatch:*",
+        "ec2:*",
+        "ecr:*",
+        "ecs:*",
+        "elasticloadbalancing:*",
+        "iam:*",
+        "kms:*",
+        "logs:*",
+        "organizations:DescribeOrganization",
+        "s3:*",
+        "secretsmanager:*",
+        "ssm:*"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

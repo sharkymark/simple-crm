@@ -1,0 +1,42 @@
+name        = "deploy_and_verify"
+description = "Deploys all components, then checks the service, the replica and the endpoint."
+readme      = "./runbooks/deploy_and_verify.md"
+
+[labels]
+service = "crm"
+type    = "deployment"
+
+[[steps]]
+name           = "Deploy container image"
+type           = "component_deploy"
+component_name = "img_crm"
+
+[[steps]]
+name           = "Deploy certificate"
+type           = "component_deploy"
+component_name = "certificate"
+
+[[steps]]
+name           = "Deploy ALB"
+type           = "component_deploy"
+component_name = "alb"
+
+[[steps]]
+name           = "Deploy CRM service"
+type           = "component_deploy"
+component_name = "crm"
+
+[[steps]]
+name        = "Service status"
+type        = "action"
+action_name = "service_status"
+
+[[steps]]
+name        = "Replica status"
+type        = "action"
+action_name = "replica_status"
+
+[[steps]]
+name        = "Curl endpoint"
+type        = "action"
+action_name = "curl_endpoint"

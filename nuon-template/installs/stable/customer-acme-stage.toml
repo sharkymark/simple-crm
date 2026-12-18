@@ -1,0 +1,15 @@
+# install
+name            = "customer-acme-stage"
+app_branch      = "main"
+approval_option = "approve-all"
+
+[labels]
+channel = "stable"
+env     = "stage"
+release = "{{ .nuon.install.inputs.crm_image_tag }}"
+
+[aws_account]
+region = "us-east-1"
+
+[[inputs]]
+crm_image_tag = "v0.1.0"

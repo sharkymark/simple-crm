@@ -1,0 +1,37 @@
+# branch
+name = "main"
+
+post_deploy_runbooks = ["verify"]
+
+[public_repo]
+repo      = "https://github.com/sharkymark/simple-crm.git"
+directory = "nuon-template"
+branch    = "main"
+
+[run]
+mode  = "push"
+paths = ["nuon-template/**"]
+
+[preview]
+mode          = "plan-only"
+comment       = true
+set_statuses  = true
+ignore_drafts = true
+
+[preview.label_selector]
+preview = "true"
+
+[[install_groups]]
+name  = "stage"
+order = 1
+
+[install_groups.label_selector]
+env = "stage"
+
+[[install_groups]]
+name    = "production"
+order   = 2
+default = true
+
+[install_groups.label_selector]
+env = "prod"

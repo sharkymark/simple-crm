@@ -1,0 +1,27 @@
+# action
+name               = "service_status"
+timeout            = "30s"
+enable_kube_config = false
+labels             = { service = "ecs", type = "report" }
+
+[[triggers]]
+type = "manual"
+
+[[steps]]
+name            = "check_service"
+inline_contents = """
+#!/usr/bin/env sh
+set -e
+export AWS_PAGER=""
+aws ecs describe-services \
+  --cluster ${CLUSTER_NAME} \
+  --services ${SERVICE_NAME} \
+  --region ${REGION} \
+  --query 'services[0].[serviceName,status,runningCount,desiredCount,deployments[0].rolloutState]' \
+  --output table
+"""
+
+[steps.env_vars]
+CLUSTER_NAME = "{{ .nuon.components.crm.outputs.cluster_name }}"
+SERVICE_NAME = "{{ .nuon.components.crm.outputs.service_name }}"
+REGION       = "{{ .nuon.install.sandbox.outputs.account.region }}"

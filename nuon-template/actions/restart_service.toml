@@ -1,0 +1,33 @@
+# action
+name               = "restart_service"
+timeout            = "120s"
+enable_kube_config = false
+labels             = { service = "ecs", type = "operations" }
+
+[[triggers]]
+type = "manual"
+
+[[steps]]
+name            = "restart"
+inline_contents = """
+#!/usr/bin/env sh
+set -e
+export AWS_PAGER=""
+aws ecs update-service \
+  --cluster ${CLUSTER_NAME} \
+  --service ${SERVICE_NAME} \
+  --force-new-deployment \
+  --region ${REGION} \
+  --query 'service.[serviceName,status]' \
+  --output table
+aws ecs wait services-stable \
+  --cluster ${CLUSTER_NAME} \
+  --services ${SERVICE_NAME} \
+  --region ${REGION}
+echo "service stable"
+"""
+
+[steps.env_vars]
+CLUSTER_NAME = "{{ .nuon.components.crm.outputs.cluster_name }}"
+SERVICE_NAME = "{{ .nuon.components.crm.outputs.service_name }}"
+REGION       = "{{ .nuon.install.sandbox.outputs.account.region }}"

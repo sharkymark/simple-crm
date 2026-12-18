@@ -1,0 +1,31 @@
+# inputs
+[[group]]
+name         = "dns"
+description  = "Where the CRM is reachable"
+display_name = "DNS"
+
+[[group]]
+name         = "crm"
+description  = "Which CRM release this install runs"
+display_name = "CRM"
+
+[[input]]
+name         = "crm_image_tag"
+description  = "Exact CRM image tag from ghcr.io/sharkymark/simple-crm, for example v0.1.0. Set per install in the install config, then sync it to roll the install."
+default      = "v0.1.0"
+display_name = "CRM image tag"
+group        = "crm"
+
+[[input]]
+name         = "domain"
+description  = "Root domain. Each install gets <install-id>.<domain>, e.g. nuon.run"
+default      = "nuon.run"
+display_name = "Domain"
+group        = "dns"
+
+[[input]]
+name         = "sub_domain"
+description  = "Sub domain for the CRM, giving https://<sub domain>.<install-id>.<domain>"
+default      = "crm"
+display_name = "Sub domain"
+group        = "dns"

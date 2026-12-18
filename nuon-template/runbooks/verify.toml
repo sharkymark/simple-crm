@@ -1,0 +1,22 @@
+name        = "verify"
+description = "Checks the service, the Litestream replica and the public endpoint."
+readme      = "./runbooks/verify.md"
+
+[labels]
+service = "crm"
+type    = "verification"
+
+[[steps]]
+name        = "Service status"
+type        = "action"
+action_name = "service_status"
+
+[[steps]]
+name        = "Replica status"
+type        = "action"
+action_name = "replica_status"
+
+[[steps]]
+name        = "Curl endpoint"
+type        = "action"
+action_name = "curl_endpoint"

@@ -1,0 +1,11 @@
+version = "v2"
+
+display_name = "Simple CRM"
+description  = "A small CRM (accounts, contacts, opportunities, tasks) on ECS Fargate, served over HTTPS on a nuon.run domain."
+readme       = "./README.md"
+
+[onboarding]
+enabled        = false
+category       = "architecture"
+difficulty     = "simple"
+cloud_provider = "aws"

@@ -1,0 +1,22 @@
+# action
+name               = "replica_status"
+timeout            = "30s"
+enable_kube_config = false
+labels             = { service = "litestream", type = "report" }
+
+[[triggers]]
+type = "manual"
+
+[[steps]]
+name            = "list_replica"
+inline_contents = """
+#!/usr/bin/env sh
+set -e
+export AWS_PAGER=""
+aws s3 ls s3://${BUCKET}/${REPLICA_PATH}/ --recursive --human-readable --summarize --region ${REGION} | tail -n 15
+"""
+
+[steps.env_vars]
+BUCKET       = "{{ .nuon.components.crm.outputs.replica_bucket }}"
+REPLICA_PATH = "{{ .nuon.components.crm.outputs.replica_path }}"
+REGION       = "{{ .nuon.install.sandbox.outputs.account.region }}"
