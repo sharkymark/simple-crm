@@ -68,14 +68,26 @@ One-time setup after the first release:
 2. Set visibility to **Public**. Nuon pulls public images anonymously, so a private package fails.
 3. Under **Manage Actions access**, make sure the repo has write access if the first run was blocked.
 
-Check the result:
+Verify the published image (replace the tag as needed):
 
 ```bash
-docker buildx imagetools inspect ghcr.io/sharkymark/simple-crm:v0.1.1
-cosign verify ghcr.io/sharkymark/simple-crm:v0.1.1 \
+# 1. Public? An anonymous pull token and manifest fetch must return 200.
+TAG=v0.1.0
+TOKEN=$(curl -s "https://ghcr.io/token?scope=repository:sharkymark/simple-crm:pull" | sed -n 's/.*"token":"\([^"]*\)".*/\1/p')
+curl -s -o /dev/null -w "%{http_code}\n" -H "Authorization: Bearer $TOKEN" \
+  -H "Accept: application/vnd.oci.image.index.v1+json" \
+  "https://ghcr.io/v2/sharkymark/simple-crm/manifests/$TAG"
+
+# 2. Both architectures present? Expect linux/amd64 and linux/arm64.
+docker buildx imagetools inspect ghcr.io/sharkymark/simple-crm:$TAG
+
+# 3. Signed by the release workflow? (brew install cosign)
+cosign verify ghcr.io/sharkymark/simple-crm:$TAG \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
   --certificate-identity-regexp '^https://github\.com/sharkymark/simple-crm/\.github/workflows/release\.yaml@refs/tags/v'
 ```
+
+A `401` or `404` in step 1 means the package is still private. Set it to Public in the package settings.
 
 ### Build and push by hand
 
